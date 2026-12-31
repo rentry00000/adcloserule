@@ -1,0 +1,42 @@
+name: Generate AdClose rules
+
+on:
+  schedule:
+    # cron 使用 UTC，每天北京时间 10:00 运行
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-adclose-rules
+  cancel-in-progress: true
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Convert rules to AdClose format
+        run: python scripts/adclose_convert.py --sources sources.txt --output AdClose.txt
+
+      - name: Commit and push
+        run: |
+          if [ -n "$(git status --porcelain -- 'AdClose*.txt')" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A -- 'AdClose*.txt'
+            git commit -m "chore: update AdClose rules ($(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M'))"
+            git push
+          else
+            echo "规则无变化，跳过提交"
+          fi

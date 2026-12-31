@@ -7,6 +7,9 @@ https://anti-ad.net/adguard.txt
 https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
 https://adrules.top/dns.txt
 https://raw.githubusercontent.com/easylist/EasyListChina/master/easylistchina.txt
+https://raw.githubusercontent.com/REIJI007/AdBlock-Rule-Collection/main/ADBLOCK_RULE_COLLECTION_DOMAIN.txt
+https://github.com/Potterli20/file/releases/download/ad-hosts-pro/ad-adblock.txt
+https://github.com/rose5200/adblock-rule-collector/raw/refs/heads/main/final-adblock-rules.txt
 
 # ---- Pi-hole / hosts ----
 https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts

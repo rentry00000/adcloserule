@@ -1,0 +1,12 @@
+# 订阅源列表：一行一个 URL（也支持本地路径），# 开头为注释。
+# 支持 AdGuard/Adblock 语法（||domain^）、Pi-hole 的 hosts 格式和纯域名列表。
+# 增删这里的条目即可调整规则来源，GitHub Actions 每次运行会重新拉取全部源。
+
+# ---- AdGuard / Adblock 语法 ----
+https://anti-ad.net/adguard.txt
+https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
+https://adrules.top/dns.txt
+https://raw.githubusercontent.com/easylist/EasyListChina/master/easylistchina.txt
+
+# ---- Pi-hole / hosts ----
+https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
